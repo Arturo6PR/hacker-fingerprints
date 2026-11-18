@@ -25,7 +25,7 @@ The downloader checks every file against the SHA256 of the snapshot used for the
 | 18.1 | 172 | 691 | 4,362 | 4 | 488 | 16.5 |
 | 20.0 | 178 | 706 | 4,815 | 4 | 515 | 19 |
 
-In v20.0, 174 of the 178 active groups have linked techniques. All seven snapshots had zero duplicate pair of a group and a techniques after filtering revoked or deprecated records and requiring both endpoints to be active. Earlier releases did contain revoked or deprecated links and links whose endpoints were inactive or missing. The audit counts both cases separately.
+In v20.0, 174 of the 178 active groups have linked techniques. After filtering out revoked or deprecated records and requiring both endpoints to be active, we found no duplicate links in any of the seven releases. Earlier releases did contain revoked or deprecated links and links whose endpoints were inactive or missing. The audit counts both cases separately.
 
 The number of linked profiles grew between the first and last snapshots, and recorded links grew from 1,898 to 4,815. These are changes in catalog coverage. The median includes all active groups, including groups with empty profiles.
 
@@ -43,6 +43,6 @@ The feature columns can differ across snapshots. When comparing versions directl
 
 ## Methods text for the report
 
-We used seven versioned releases of the MITRE Enterprise ATT&CK STIX dataset. Within each release, we retained active groups, techniques, and `uses` relationships between groups and techniques whose endpoints were both active. We resolved relationships by STIX ID, converted the endpoints to ATT&CK IDs, and deduplicated pair of a group and a techniques. Each row of the binary matrix for each release describes one group, with one column per documented technique used by at least one group. We kept subtechniques in the main analysis and created a second matrix in which subtechniques map to their parent. We verified input files by SHA256 and recorded exclusion counts and profile coverage for each release.
+We used seven versioned releases of the MITRE Enterprise ATT&CK STIX dataset. Within each release, we retained active groups, techniques, and `uses` relationships between groups and techniques whose endpoints were both active. We resolved relationships by STIX ID, converted the endpoints to ATT&CK IDs, and kept one link per group and technique. In each release matrix, rows are groups and columns are techniques documented for at least one group. We kept subtechniques in the main analysis and created a second matrix in which subtechniques map to their parent. We verified input files by SHA256 and recorded exclusion counts and profile coverage for each release.
 
 Dataset source [MITRE Enterprise ATT&CK STIX release index](https://github.com/mitre-attack/attack-stix-data/blob/master/index.md).
