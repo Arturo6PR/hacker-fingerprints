@@ -111,30 +111,65 @@ AUDIT_HEADER = (
 
 
 def export_release(output, version, snapshot, sha256=""):
-    groups, techniques, profiles, links = (
-        snapshot.groups, snapshot.techniques, snapshot.profiles, snapshot.group_links
-    )
-    features = sorted(set().union(*profiles.values()))
+    groups = snapshot.groups
+    techniques = snapshot.techniques
+    profiles = snapshot.profiles
+    links = snapshot.group_links
+
+    group_rows = []
+    for group_id, group in sorted(groups.items()):
+        aliases = json.dumps(group.get("aliases", []), ensure_ascii=False)
+        group_rows.append([group_id, group["id"], group["name"], aliases])
     write_csv(output / f"groups_{version}.csv",
-              ["group_id", "stix_id", "name", "aliases"],
-              ((gid, g["id"], g["name"], json.dumps(g.get("aliases", []), ensure_ascii=False))
-               for gid, g in sorted(groups.items())))
+              ["group_id", "stix_id", "name", "aliases"], group_rows)
+
+    technique_rows = []
+    for technique_id, technique in sorted(techniques.items()):
+        is_subtechnique = "." in technique_id
+        parent_id = technique_id.split(".")[0] if is_subtechnique else ""
+        tactics = set()
+        for phase in technique.get("kill_chain_phases", []):
+            tactics.add(phase["phase_name"])
+        technique_rows.append([
+            technique_id, technique["id"], technique["name"],
+            int(is_subtechnique), parent_id, json.dumps(sorted(tactics)),
+        ])
     write_csv(output / f"techniques_{version}.csv",
               ["technique_id", "stix_id", "name", "is_subtechnique", "parent_id", "tactics"],
-              ((tid, t["id"], t["name"], int("." in tid), tid.partition(".")[0] if "." in tid else "",
-                json.dumps(sorted({p["phase_name"] for p in t.get("kill_chain_phases", [])})))
-               for tid, t in sorted(techniques.items())))
-    write_csv(output / f"links_{version}.csv", ["group_id", "technique_id"], sorted(links))
-    write_csv(output / f"matrix_{version}.csv", ["group_id", "name", *features],
-              ((gid, groups[gid]["name"], *(int(tid in profile) for tid in features))
-               for gid, profile in sorted(profiles.items())))
+              technique_rows)
+
+    unique_links = sorted(links)
+    write_csv(output / f"links_{version}.csv", ["group_id", "technique_id"], unique_links)
+
+    feature_ids = set()
+    profile_sizes = []
+    for profile in profiles.values():
+        feature_ids.update(profile)
+        profile_sizes.append(len(profile))
+    features = sorted(feature_ids)
+
+    matrix_rows = []
+    for group_id, profile in sorted(profiles.items()):
+        row = [group_id, groups[group_id]["name"]]
+        for technique_id in features:
+            row.append(1 if technique_id in profile else 0)
+        matrix_rows.append(row)
+    write_csv(output / f"matrix_{version}.csv", ["group_id", "name"] + features, matrix_rows)
+
+    unique_link_count = len(unique_links)
+    duplicate_link_count = links.total() - unique_link_count
+    groups_without_features = profile_sizes.count(0)
+    feature_link_count = sum(profile_sizes)
+    median_profile_size = median(profile_sizes) if profile_sizes else ""
+    source_url = BASE_URL + snapshot_name(version)
+
     return (
-        version, len(groups), len(techniques), len(links), links.total() - len(links),
-        sum(not profile for profile in profiles.values()), sum(map(len, profiles.values())), len(features),
-        median(map(len, profiles.values())) if profiles else "", snapshot.audit["stix_objects"],
+        version, len(groups), len(techniques), unique_link_count, duplicate_link_count,
+        groups_without_features, feature_link_count, len(features), median_profile_size,
+        snapshot.audit["stix_objects"],
         snapshot.audit["inactive_group_use_links"],
         snapshot.audit["group_use_links_with_inactive_or_missing_endpoint"],
-        snapshot.audit["active_entities_without_attack_id"], sha256, BASE_URL + snapshot_name(version),
+        snapshot.audit["active_entities_without_attack_id"], sha256, source_url,
     )
 
 
