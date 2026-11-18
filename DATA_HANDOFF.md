@@ -31,7 +31,7 @@ The number of linked profiles grew between the first and last snapshots, and rec
 
 ## What each table contains
 
-| File | Grain and intended use |
+| File | What’s in the file |
 | --- | --- |
 | `groups_VERSION.csv` | One row per active group. Its ATT&CK ID is the analysis key. The STIX ID traces the original record, and aliases are stored as a JSON array. |
 | `techniques_VERSION.csv` | One row per active technique or sub-technique. Includes the parent ATT&CK ID and a JSON array of tactic names. |

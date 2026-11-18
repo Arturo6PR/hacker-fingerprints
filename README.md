@@ -3,9 +3,9 @@
 Aman Suraj Chougule, Arturo Rivera, Saket Ram Santhanam, and Satwika Kunapaneni  
 DS 5110 · Essentials of Data Science
 
-## Draft abstract
+## Abstract
 
-This project studies how well documented technique profiles distinguish cyber threat groups across seven versions of MITRE Enterprise ATT&CK. We construct group-by-technique matrices, cluster the latest profiles, and compare group rankings based on small samples of documented techniques. We also examine whether earlier profiles can recover the group associated with a campaign first observed in a later sampled release. The evaluation uses top-1 and top-5 accuracy, simple baselines, and a fixed cohort for comparisons across releases. Add the principal quantitative findings after the team runs and verifies the analysis.
+Can we narrow down which threat group was involved when we only know a few of the techniques used? We're looking at seven releases of MITRE Enterprise ATT&CK to see which groups use similar techniques and how well a short list of techniques can identify a group. We'll compare the rankings against simple baselines and check whether profiles from earlier releases can identify groups linked to campaigns added later. We'll report top-1 and top-5 accuracy and use the same set of groups when comparing releases for a given query size. The data is ready for clustering and ranking. In v20.0, we verified 178 active groups and 4,815 unique group–technique links.
 
 ## Run the analysis
 
@@ -31,26 +31,16 @@ On the first pass, `python analysis.py --versions 20.0 --skip-clustering` checks
 | Output | Use |
 |---|---|
 | release_audit.csv | Verify active groups, techniques, unique links, duplicates and groups with no documented techniques. |
-| matrix_VERSION.csv and links_VERSION.csv | Give the modeling team traceable binary matrices and deduplicated detailed group–technique links. |
+| matrix_VERSION.csv and links_VERSION.csv | One matrix and one list of unique group–technique links per release. |
 | ranking_summary.csv and ranking_by_group.csv | Compare methods and query lengths. Inspect group-level results before reporting summary means. |
 | campaign_audit.csv | Show the eligible number of campaigns and reasons for exclusion. Report the raw denominator beside every percentage. |
 | cluster_scores.csv, cluster_assignments.csv and clusters.png | Report the selected cut, silhouette scores and group memberships. |
 
-## Team handoff
+## Where we're at
 
-Confirm these proposed assignments with the group before listing them as final contributions.
+I finished cleaning and checking all seven ATT&CK releases. The group and technique tables, matrices, and counts are ready to use. The v20.0 counts match what we put in the proposal.
 
-| Person | Owns | Handoff |
-|---|---|---|
-| Arturo Rivera | Data ingestion, cleanup, validation and repository setup | Deliver matrices, link tables and an audit versus the proposal's preliminary counts. Explain any discrepancies with explicit filters. |
-| Aman Suraj Chougule | Descriptive analysis and clustering | Deliver one figure on profile growth, the silhouette score table, and one interpretable clustering result. |
-| Saket Ram Santhanam | Matching evaluation | Deliver the fixed-cohort top-1 and top-5 comparisons, baseline table and campaign audit. |
-| Satwika Kunapaneni | Report and presentation integration | Assemble the draft, verify figures against source outputs, maintain references and coordinate the presentation. |
-
-1. **Agree on the data definition.** Run v20.0 first. Reconcile the preliminary counts before sharing the tables. Resolve STIX relationships inside each snapshot before translating to ATT&CK IDs. Preserve sub-techniques for the primary analysis and rerun with parent IDs to check sensitivity.
-2. **Run descriptive and clustering work alongside ranking.** For each release, show active groups, link counts, and median techniques per group. For clustering, review silhouette scores and inspect representative shared techniques. Weak cluster separation is a result.
-3. **Evaluate two different ranking tasks.** Same-release queries are samples from documented profiles and measure distinguishability. For each query length the candidate cohort is fixed over time. The campaign check uses profiles from the preceding sampled release, considers single-label campaigns with usable technique data, and accounts for exclusions. First appearance in a sampled release means first catalog observation in this dataset. Some campaigns may have happened before that release.
-4. **Finish the submission.** Run the project from a clean clone. Choose two or three figures that address the research questions. Complete the report and slides using the outline. Each author writes and verifies their own contribution statement.
+For the rest, I’d split it like this. Aman takes the release comparison and clustering, Saket checks how well we can rank groups from a few techniques, and Satwika starts putting the report and slides together. We can confirm the split at our next meeting.
 
 ## Sources
 

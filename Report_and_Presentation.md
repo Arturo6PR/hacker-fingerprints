@@ -25,7 +25,7 @@ Keep the main text to five pages. Put detailed score grids, the campaign audit a
 
 ## Presentation
 
-Export a PDF before class. Match the pacing to the instructor's announcement and give each author a speaking segment.
+Submit the slides as a PDF before class. Everyone speaks.
 
 | Slide | Speaker | Show |
 |---|---|---|
@@ -34,5 +34,3 @@ Export a PDF before class. Match the pacing to the instructor's announcement and
 | 3. How the profiles changed | Aman | Release audit chart and the strongest clustering result with its silhouette score. |
 | 4. How many techniques does ranking need? | Saket | Top-1 and top-5 results against baselines. State the fixed cohort size and explain the campaign check. |
 | 5. What the results support | Satwika | The clearest finding, its practical interpretation and the main limitation. |
-
-Use the proposed speaker assignments as a starting point. Rotate or shorten segments when the time limit is set.
