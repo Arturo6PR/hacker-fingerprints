@@ -5,7 +5,7 @@ DS 5110 · Essentials of Data Science
 
 ## Abstract
 
-Can we narrow down which threat group was involved when we only know a few of the techniques used? We're looking at seven releases of MITRE Enterprise ATT&CK to see which groups use similar techniques and how well a short list of techniques can identify a group. We'll compare the rankings against simple baselines and check whether profiles from earlier releases can identify groups linked to campaigns added later. We'll report top-1 and top-5 accuracy and use the same set of groups when comparing releases for a given query size. The data is ready for clustering and ranking. In v20.0, we verified 178 active groups and 4,815 unique group–technique links.
+Can we narrow down which threat group was involved when we only know a few of the techniques used? We're looking at seven releases of MITRE Enterprise ATT&CK to see which groups use similar techniques and how well a short list of techniques can identify a group. We'll compare the rankings against simple baselines and check whether profiles from earlier releases can identify groups linked to campaigns added later. We'll report top one and top five accuracy and use the same set of groups when comparing releases for a given query size. The data is ready for clustering and ranking. In v20.0, we verified 178 active groups and 4,815 unique links between groups and techniques.
 
 ## Run the analysis
 
@@ -31,8 +31,8 @@ On the first pass, `python analysis.py --versions 20.0 --skip-clustering` checks
 | Output | Use |
 |---|---|
 | release_audit.csv | Verify active groups, techniques, unique links, duplicates and groups with no documented techniques. |
-| matrix_VERSION.csv and links_VERSION.csv | One matrix and one list of unique group–technique links per release. |
-| ranking_summary.csv and ranking_by_group.csv | Compare methods and query lengths. Inspect group-level results before reporting summary means. |
+| matrix_VERSION.csv and links_VERSION.csv | One matrix and one list of unique links between groups and techniques per release. |
+| ranking_summary.csv and ranking_by_group.csv | Compare methods and query lengths. Inspect results for each group before reporting summary means. |
 | campaign_audit.csv | Show the eligible number of campaigns and reasons for exclusion. Report the raw denominator beside every percentage. |
 | cluster_scores.csv, cluster_assignments.csv and clusters.png | Report the selected cut, silhouette scores and group memberships. |
 
@@ -46,10 +46,10 @@ For the rest, I’d split it like this. Aman takes the release comparison and cl
 
 I built the data pipeline for this project. It takes seven MITRE Enterprise ATT&CK releases and turns them into the tables the team uses for clustering, ranking, and plotting.
 
-- [`download_data.py`](download_data.py) downloads the seven STIX JSON files and checks each one against its recorded SHA-256 checksum.
-- [`prepare_data.py`](prepare_data.py) pulls out the groups, techniques, and `uses` relationships. It joins each relationship to its group and technique by STIX ID, drops links that are revoked or deprecated or whose endpoints are unavailable, and saves one row per unique group–technique pair.
-- The script builds one matrix per release. Each row is a group, each feature column is a technique, and a `1` means ATT&CK documents that group using that technique. A `0` means there’s no link in that release. The `--collapse` run rolls sub-techniques up to their parent so we can see whether that choice affects the analysis.
-- I checked that the matrix entries match the link tables in both runs for all seven releases. The v20.0 audit shows 178 active groups, 174 with documented technique links, and 4,815 unique links. The tests cover duplicate IDs and links, inactive records, and how sub-techniques are grouped.
+* [`download_data.py`](download_data.py) downloads the seven STIX JSON files and checks each one against its recorded SHA256 checksum.
+* [`prepare_data.py`](prepare_data.py) pulls out the groups, techniques, and `uses` relationships. It joins each relationship to its group and technique by STIX ID, drops links that are revoked or deprecated or whose endpoints are unavailable, and saves one row per unique pair of a group and a technique.
+* The script builds one matrix per release. Each row is a group, each feature column is a technique, and a `1` means ATT&CK documents that group using that technique. A `0` means there’s no link in that release. The `--collapse` run rolls subtechniques up to their parent so we can see whether that choice affects the analysis.
+* I checked that the matrix entries match the link tables in both runs for all seven releases. The v20.0 audit shows 178 active groups, 174 with documented technique links, and 4,815 unique links. The tests cover duplicate IDs and links, inactive records, and how subtechniques are grouped.
 
 The commands are under [Run the analysis](#run-the-analysis). The [data handoff](DATA_HANDOFF.md) has the full counts and explains what’s in each CSV.
 
