@@ -42,6 +42,17 @@ I finished cleaning and checking all seven ATT&CK releases. The group and techni
 
 For the rest, I’d split it like this. Aman takes the release comparison and clustering, Saket checks how well we can rank groups from a few techniques, and Satwika writes `plot_results.py`. It’ll read `release_audit.csv` and `ranking_summary.csv` and make two charts for the report and slides. One shows how the data grew across releases. The other shows how ranking accuracy changes as we give it more techniques. We’ll put the report and slides together as a group. We can confirm the split at our next meeting.
 
+## Arturo's part
+
+I built the data pipeline for this project. It takes seven MITRE Enterprise ATT&CK releases and turns them into the tables the team uses for clustering, ranking, and plotting.
+
+- [`download_data.py`](download_data.py) downloads the seven STIX JSON files and checks each one against its recorded SHA-256 checksum.
+- [`prepare_data.py`](prepare_data.py) pulls out the groups, techniques, and `uses` relationships. It joins each relationship to its group and technique by STIX ID, drops links that are revoked or deprecated or whose endpoints are unavailable, and saves one row per unique group–technique pair.
+- The script builds one matrix per release. Each row is a group, each feature column is a technique, and a `1` means ATT&CK documents that group using that technique. A `0` means there’s no link in that release. The `--collapse` run rolls sub-techniques up to their parent so we can see whether that choice affects the analysis.
+- I checked that the matrix entries match the link tables in both runs for all seven releases. The v20.0 audit shows 178 active groups, 174 with documented technique links, and 4,815 unique links. The tests cover duplicate IDs and links, inactive records, and how sub-techniques are grouped.
+
+The commands are under [Run the analysis](#run-the-analysis). The [data handoff](DATA_HANDOFF.md) has the full counts and explains what’s in each CSV.
+
 ## Sources
 
 1. MITRE. Enterprise ATT&CK STIX data and [release index](https://github.com/mitre-attack/attack-stix-data/blob/master/index.md).
