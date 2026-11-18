@@ -40,7 +40,7 @@ On the first pass, `python analysis.py --versions 20.0 --skip-clustering` checks
 
 I finished cleaning and checking all seven ATT&CK releases. The group and technique tables, matrices, and counts are ready to use. The v20.0 counts match what we put in the proposal.
 
-For the rest, I’d split it like this. Aman takes the release comparison and clustering, Saket checks how well we can rank groups from a few techniques, and Satwika starts putting the report and slides together. We can confirm the split at our next meeting.
+For the rest, I’d split it like this. Aman takes the release comparison and clustering, Saket checks how well we can rank groups from a few techniques, and Satwika writes `plot_results.py`. It’ll read `release_audit.csv` and `ranking_summary.csv` and make two charts for the report and slides. One shows how the data grew across releases. The other shows how ranking accuracy changes as we give it more techniques. We’ll put the report and slides together as a group. We can confirm the split at our next meeting.
 
 ## Sources
 
