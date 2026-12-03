@@ -11,4 +11,4 @@ from_version,to_version,attack_id,name,reason,merged_into
 10.1,12.1,G0104,Sharpshooter,deprecated (retired),
 10.1,12.1,G0116,Operation Wocao,deprecated (retired),
 10.1,12.1,G0132,CostaRicto,deprecated (retired),
-16.1,18.1,G0097,Bouncing Golf,missing from file,
+16.1,18.1,G0097,Bouncing Golf,not found in next release,
