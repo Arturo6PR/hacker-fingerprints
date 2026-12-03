@@ -1,0 +1,14 @@
+from_version,to_version,attack_id,name,reason,merged_into
+8.2,10.1,G0015,Taidoor,deprecated (retired),
+8.2,10.1,G0058,Charming Kitten,deprecated (retired),
+8.2,10.1,G0086,Stolen Pencil,revoked (merged),G0094 Kimsuky
+8.2,10.1,G0118,UNC2452,revoked (merged),G0016 APT29
+10.1,12.1,G0014,Night Dragon,deprecated (retired),
+10.1,12.1,G0031,Dust Storm,deprecated (retired),
+10.1,12.1,G0072,Honeybee,deprecated (retired),
+10.1,12.1,G0074,Dragonfly 2.0,revoked (merged),G0035 Dragonfly
+10.1,12.1,G0101,Frankenstein,deprecated (retired),
+10.1,12.1,G0104,Sharpshooter,deprecated (retired),
+10.1,12.1,G0116,Operation Wocao,deprecated (retired),
+10.1,12.1,G0132,CostaRicto,deprecated (retired),
+16.1,18.1,G0097,Bouncing Golf,missing from file,
