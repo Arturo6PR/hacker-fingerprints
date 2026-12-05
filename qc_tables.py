@@ -1,14 +1,15 @@
 """Quality checks for the Part A tables (Member D).
 
-Run from the repo root, pointing --data at the folder with the four CSVs:
-    python qc_tables.py --data part_a/data/processed
+Run from the repo root (after unzipping Part_A_Deliverables.zip):
+    python qc_tables.py
+Use --data to point at a different folder with the four CSVs.
 
 It reads groups.csv, techniques.csv, links.csv and release_audit.csv,
 runs each check, and prints PASS, PROBLEM or INFO:
     PASS     nothing wrong
     PROBLEM  probably a mistake in the tables -> report to Member A
     INFO     not wrong, but worth knowing (or worth a question)
-Every PROBLEM and INFO row is also saved to qc_issues.csv.
+Every PROBLEM and INFO row is also saved to outputs/qc/qc_issues.csv.
 """
 
 import argparse
@@ -33,7 +34,7 @@ REQUIRED = {
 GROUP_ID = re.compile(r"G\d{4}")              # e.g. G0007
 TECHNIQUE_ID = re.compile(r"T\d{4}(\.\d{3})?")  # e.g. T1059 or T1059.001
 
-issues = []  # every PROBLEM / INFO found, saved to qc_issues.csv at the end
+issues = []  # every PROBLEM / INFO found, saved to outputs/qc/qc_issues.csv at the end
 
 
 def report(level, check, rows):
@@ -45,7 +46,7 @@ def report(level, check, rows):
     for version, detail in rows[:5]:  # show the first 5 so the screen stays readable
         print(f"           v{version}: {detail}")
     if len(rows) > 5:
-        print(f"           ... and {len(rows) - 5} more in qc_issues.csv")
+        print(f"           ... and {len(rows) - 5} more in outputs/qc/qc_issues.csv")
     issues.extend({"level": level, "check": check, "version": v, "detail": d} for v, d in rows)
 
 
@@ -57,7 +58,7 @@ def read_table(folder, name):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", type=Path, default=Path("data/processed"))
+    parser.add_argument("--data", type=Path, default=Path("part_a/data/processed"))
     folder = parser.parse_args().data
 
     tables = {}
@@ -182,12 +183,14 @@ def main():
                 drops.append((after, f"{gid}: {old} techniques in v{before} -> {new} in v{after}"))
     report("INFO", "groups that lost half or more of their techniques in one release", drops)
 
-    with open("qc_issues.csv", "w", newline="", encoding="utf-8") as f:
+    out = Path("outputs/qc/qc_issues.csv")  # outputs/ is gitignored
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["level", "check", "version", "detail"])
         writer.writeheader()
         writer.writerows(issues)
     problems = sum(i["level"] == "PROBLEM" for i in issues)
-    print(f"\nDone: {problems} PROBLEM rows, {len(issues) - problems} INFO rows saved to qc_issues.csv")
+    print(f"\nDone: {problems} PROBLEM rows, {len(issues) - problems} INFO rows saved to {out}")
 
 
 if __name__ == "__main__":
