@@ -155,8 +155,10 @@ def main():
     report("PROBLEM", "table counts match release_audit.csv", mismatches)
 
     # 11. Odd values worth a look (not necessarily wrong).
+    # Flags leading/trailing spaces, or two or more spaces in a row inside a name.
+    # A single space, as in "Soft Cell", is normal and is not flagged.
     spaces = [(r["version"], f"{r['attack_id']} name {r['name']!r}") for r in groups + techniques
-              if r["name"] != r["name"].strip() or "  " in r["name"]]
+              if r["name"] != r["name"].strip() or re.search(r"\s{2,}", r["name"])]
     report("INFO", "names with extra spaces", spaces)
     tactic_versions = defaultdict(set)
     for r in techniques:
