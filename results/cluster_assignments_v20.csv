@@ -1,0 +1,175 @@
+group_id,group,n_techniques,cluster
+G0001,Axiom,16,1
+G0002,Moafee,1,2
+G0003,Cleaver,5,1
+G0004,Ke3chang,46,1
+G0005,APT12,5,1
+G0006,APT1,23,1
+G0007,APT28,93,1
+G0008,Carbanak,9,1
+G0009,Deep Panda,10,1
+G0010,Turla,68,1
+G0011,PittyTiger,2,1
+G0012,Darkhotel,24,1
+G0013,APT30,2,1
+G0016,APT29,66,1
+G0018,admin@338,12,1
+G0019,Naikon,14,1
+G0020,Equation,4,3
+G0021,Molerats,16,1
+G0022,APT3,44,1
+G0023,APT16,1,4
+G0024,Putter Panda,4,1
+G0025,APT17,2,1
+G0026,APT18,12,1
+G0027,Threat Group-3390,57,1
+G0028,Threat Group-1314,4,1
+G0029,Scarlet Mimic,1,1
+G0030,Lotus Blossom,21,1
+G0032,Lazarus Group,93,1
+G0033,Poseidon Group,8,1
+G0034,Sandworm Team,79,1
+G0035,Dragonfly,56,1
+G0036,GCMAN,2,1
+G0037,FIN6,40,1
+G0038,Stealth Falcon,16,1
+G0039,Suckfly,5,1
+G0040,Patchwork,41,1
+G0041,Strider,3,3
+G0043,Group5,4,1
+G0044,Winnti Group,6,1
+G0045,menuPass,46,1
+G0046,FIN7,67,1
+G0047,Gamaredon Group,70,1
+G0048,RTM,7,1
+G0049,OilRig,76,1
+G0050,APT32,78,1
+G0051,FIN10,11,1
+G0052,CopyKittens,8,1
+G0053,FIN5,11,1
+G0054,Sowbug,9,1
+G0056,PROMETHIUM,11,1
+G0059,Magic Hound,78,1
+G0060,BRONZE BUTLER,40,1
+G0061,FIN8,36,1
+G0062,TA459,5,1
+G0063,BlackOasis,1,1
+G0064,APT33,31,1
+G0065,Leviathan,50,1
+G0066,Elderwood,9,1
+G0067,APT37,29,1
+G0068,PLATINUM,11,1
+G0069,MuddyWater,68,1
+G0070,Dark Caracal,12,1
+G0071,Orangeworm,2,1
+G0073,APT19,21,1
+G0075,Rancor,9,1
+G0076,Thrip,4,1
+G0077,Leafminer,17,1
+G0078,Gorgon Group,16,1
+G0079,DarkHydrus,7,1
+G0080,Cobalt Group,34,1
+G0081,Tropic Trooper,40,1
+G0082,APT38,115,1
+G0083,SilverTerrier,4,1
+G0084,Gallmaker,6,1
+G0085,FIN4,12,1
+G0087,APT39,53,1
+G0089,The White Company,7,1
+G0090,WIRTE,26,1
+G0091,Silence,28,1
+G0092,TA505,34,1
+G0093,GALLIUM,31,1
+G0094,Kimsuky,130,1
+G0095,Machete,11,1
+G0096,APT41,82,1
+G0098,BlackTech,14,1
+G0099,APT-C-36,38,1
+G0100,Inception,22,1
+G0102,Wizard Spider,64,1
+G0103,Mofang,6,1
+G0105,DarkVishnya,10,1
+G0106,Rocke,36,1
+G0107,Whitefly,9,1
+G0108,Blue Mockingbird,22,1
+G0112,Windshift,19,1
+G0114,Chimera,59,1
+G0115,GOLD SOUTHFIELD,9,1
+G0117,Fox Kitten,41,1
+G0119,Indrik Spider,33,1
+G0120,Evilnum,11,1
+G0121,Sidewinder,30,1
+G0122,Silent Librarian,13,1
+G0123,Volatile Cedar,5,1
+G0124,Windigo,7,1
+G0125,HAFNIUM,44,1
+G0126,Higaisa,28,1
+G0127,TA551,14,1
+G0128,ZIRCONIUM,29,1
+G0129,Mustang Panda,85,1
+G0130,Ajax Security Team,6,1
+G0131,Tonto Team,15,1
+G0133,Nomadic Octopus,7,1
+G0134,Transparent Tribe,14,1
+G0135,BackdoorDiplomacy,15,1
+G0136,IndigoZebra,7,1
+G0137,Ferocious Kitten,6,1
+G0138,Andariel,12,1
+G0139,TeamTNT,56,1
+G0140,LazyScripter,20,1
+G0142,Confucius,19,1
+G0143,Aquatic Panda,35,1
+G1001,HEXANE,36,1
+G1002,BITTER,16,1
+G1003,Ember Bear,47,1
+G1004,LAPSUS$,43,1
+G1005,POLONIUM,7,1
+G1006,Earth Lusca,44,1
+G1007,Aoqin Dragon,9,1
+G1008,SideCopy,16,1
+G1009,Moses Staff,12,1
+G1011,EXOTIC LILY,15,1
+G1012,CURIUM,19,1
+G1013,Metador,9,1
+G1014,LuminousMoth,28,1
+G1015,Scattered Spider,64,1
+G1016,FIN13,53,1
+G1017,Volt Typhoon,81,1
+G1018,TA2541,28,1
+G1019,MoustachedBouncer,8,1
+G1020,Mustard Tempest,12,1
+G1021,Cinnamon Tempest,19,1
+G1022,ToddyCat,25,1
+G1023,APT5,29,1
+G1024,Akira,17,1
+G1026,Malteiro,12,1
+G1030,Agrius,22,1
+G1031,Saint Bear,18,1
+G1032,INC Ransom,25,1
+G1033,Star Blizzard,20,1
+G1034,Daggerfly,17,1
+G1035,Winter Vivern,27,1
+G1036,Moonstone Sleet,30,1
+G1037,TA577,6,1
+G1038,TA578,4,1
+G1039,RedCurl,41,1
+G1040,Play,26,1
+G1041,Sea Turtle,27,1
+G1042,RedEcho,5,1
+G1043,BlackByte,48,1
+G1044,APT42,33,1
+G1045,Salt Typhoon,58,1
+G1046,Storm-1811,31,1
+G1047,Velvet Ant,22,1
+G1048,UNC3886,49,1
+G1049,AppleJeus,2,1
+G1050,Water Galura,3,1
+G1051,Medusa Group,57,1
+G1052,Contagious Interview,54,1
+G1053,Storm-0501,42,1
+G1054,MirrorFace,43,1
+G1055,VOID MANTICORE,63,1
+G1056,TeamPCP,37,1
+G1057,ShinyHunters,46,1
+G1058,The Gentlemen,17,1
+G1059,NIMBUS MANTICORE,65,1
