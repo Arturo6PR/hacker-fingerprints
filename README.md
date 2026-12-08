@@ -1,12 +1,12 @@
-# Fingerprinting Cyber Threat Groups Across MITRE ATT&CK Releases
+# Hacker Fingerprints: Identifying Cyber Threat Groups Across MITRE ATT&CK Releases
 
 Aman Suraj Chougule, Arturo Rivera, Saket Ram Santhanam, and Satwika Kunapaneni
 
 DS 5110 · Essentials of Data Science
 
-## Abstract (draft pending final report wording)
+## Abstract
 
-We used seven MITRE Enterprise ATT&CK releases to study whether documented techniques distinguish threat groups. We built comparable group profiles, looked for clusters, ranked candidate groups from small samples of techniques, and compared ranking accuracy across releases. The clusters had little separation. Ranking worked better within a release than on the small set of eligible campaigns. Across releases, top ranked accuracy declined for both the weighted and overlap count methods at every tested query size. The profiles can help narrow a list of candidates, but the results depend on the release and the available documentation.
+When a cyberattack happens, security teams often try to figure out who did it by comparing the attacker's techniques with the techniques of known hacker groups. In this project, we used seven releases of MITRE ATT&CK, from v8.2 to v20.0, to study three questions. Do groups form families with similar techniques? Can a group be identified from only a few of its techniques? And has this become easier as ATT&CK has grown? We turned each release into clean tables of groups, techniques and links, compared groups using a similarity score that gives more weight to rare techniques, and tested how often the correct group could be picked out from small sets of techniques. We found that groups do not form clear families. A few documented techniques identified the right group much better than random guessing, but results on later campaigns were weaker. Surprisingly, the same groups became harder to identify over time, even though their profiles grew.
 
 ## Research questions and key findings
 
