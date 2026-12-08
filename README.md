@@ -46,13 +46,25 @@ The release audit also found that active groups grew from 110 to 178 and unique 
    python plot_ranking.py
    ```
 
-   Run `python analysis.py` for the full script workflow with clustering. The supplementary scripts `qc_tables.py`, `check_removal.py`, and `plot_tactics.py` cover table quality, the ranking removal check, and the tactics chart. See [the data handoff](DATA_HANDOFF.md) for the processed CSV schemas and counts.
+   Run `python analysis.py` for the full script workflow with clustering. See [the data handoff](DATA_HANDOFF.md) for the processed CSV schemas and counts.
 
 4. Start Jupyter with `python -m jupyter lab`. Select the environment created above and run each notebook from the first cell through the last. Keep `Part_A_Deliverables.zip` at the repository root for the crosswalk setup, which extracts the processed tables into `part_a` when needed.
 
    1. [02_crosswalk_and_growth.ipynb](notebooks/02_crosswalk_and_growth.ipynb)
    2. [03_clustering.ipynb](notebooks/03_clustering.ipynb)
    3. [04_accuracy_over_time.ipynb](notebooks/04_accuracy_over_time.ipynb), after generating the ranking outputs and statistics in step 3.
+
+## Run the supplementary checks and tactics chart
+
+From the repository root, use the same Python environment as above. Run the setup cell in the crosswalk notebook first so it extracts `Part_A_Deliverables.zip` into `part_a`. These scripts read the processed tables in `part_a/data/processed` by default.
+
+```sh
+python qc_tables.py --data part_a/data/processed
+python check_removal.py --data part_a/data/processed --version 20.0 --repeats 25
+python plot_tactics.py --data part_a/data/processed --version 20.0 --output outputs/figures
+```
+
+The quality check writes `outputs/qc/qc_issues.csv`. The removal check prints its results, and the tactics script writes charts under `outputs/figures`.
 
 ## Repository structure
 
