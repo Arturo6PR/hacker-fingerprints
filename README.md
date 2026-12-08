@@ -1,59 +1,72 @@
 # Fingerprinting Cyber Threat Groups Across MITRE ATT&CK Releases
 
-Aman Suraj Chougule, Arturo Rivera, Saket Ram Santhanam, and Satwika Kunapaneni  
+Aman Suraj Chougule, Arturo Rivera, Saket Ram Santhanam, and Satwika Kunapaneni
+
 DS 5110 · Essentials of Data Science
 
-## Abstract
+## Abstract (draft pending final report wording)
 
-Can we narrow down which threat group was involved when we only know a few of the techniques used? We're looking at seven releases of MITRE Enterprise ATT&CK to see which groups use similar techniques and how well a short list of techniques can narrow down the candidate groups. We'll compare the rankings against simple baselines and check whether profiles from earlier releases can identify groups linked to campaigns added later. We'll report top one and top five accuracy and use the same set of groups when comparing releases for a given query size. The data is ready for clustering and ranking. In v20.0, we verified 178 active groups and 4,815 unique links between groups and techniques.
+We used seven MITRE Enterprise ATT&CK releases to study whether documented techniques distinguish threat groups. We built comparable group profiles, looked for clusters, ranked candidate groups from small samples of techniques, and compared ranking accuracy across releases. The clusters had little separation. Ranking worked better within a release than on the small set of eligible campaigns. Across releases, top ranked accuracy declined for both the weighted and overlap count methods at every tested query size. The profiles can help narrow a list of candidates, but the results depend on the release and the available documentation.
 
-## Run the analysis
+## Research questions and key findings
 
-Use Python 3.11 or later. From this directory, download and prepare the seven snapshots:
+1. **Do groups form distinct families based on their documented techniques?** The best silhouette score in v20.0 was 0.058. Restricting the analysis to groups with at least 10 techniques still gave weak separation. See [clustering results](results/cluster_scores_v20.csv).
+2. **Can a few techniques identify a group?** In the v20.0 within release experiment, weighted Jaccard achieved 34% top one accuracy with one technique and 89% with ten. Overlap count achieved 7% and 93%, respectively. The campaign test was substantially weaker. After excluding two campaigns with possible overlap from reused documentation, weighted Jaccard ranked the correct group first in 3 of 17 cases, and overlap count did so in 5 of 17.
+3. **Did groups get easier to identify across releases?** For the same eligible groups at each query size, top one accuracy fell from v8.2 to v20.0 for both methods at all ten tested sizes. The weighted score fell by 7.2 to 11.7 percentage points for query sizes 5 through 10, with statistically significant declines after Holm adjustment. See [release comparison results](results/accuracy_change_v8_to_v20.csv).
 
-```text
-python download_data.py
-python prepare_data.py
-python prepare_data.py --collapse --output outputs/prepared_parent
-python -m unittest -v
-```
+The release audit also found that active groups grew from 110 to 178 and unique group and technique links grew from 1,898 to 4,815. The [crosswalk](results/crosswalk_groups.csv) records 13 removals, including three merges. These counts describe coverage in ATT&CK.
 
-The data pipeline uses the Python standard library. See [the data handoff](DATA_HANDOFF.md) for the verified counts and CSV schemas. Install the analysis dependencies for clustering and ranking:
+## Run the project
 
-```text
-python -m pip install -r requirements.txt
-python analysis.py
-python analysis.py --collapse --output outputs/parent_only
-```
+1. Clone the repository using the GitHub **Code** menu and open a terminal in the repository root. Use Python 3.11 or later.
 
-On the first pass, `python analysis.py --versions 20.0 --skip-clustering` checks the v20.0 data and matching design without running clustering. Use the full run for comparisons across releases. Keep the versions in chronological order when overriding the defaults. `--repeats` sets the number of repeated samples per group, release, and query length. For the report, record the Python and package versions and the exact command used. Keep the raw STIX files out of Git.
+   ```sh
+   python -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -r requirements.txt jupyterlab
+   ```
 
-| Output | Use |
-|---|---|
-| release_audit.csv | Verify active groups, techniques, unique links, duplicates and groups with no documented techniques. |
-| matrix_VERSION.csv and links_VERSION.csv | One matrix and one list of unique links between groups and techniques per release. |
-| ranking_summary.csv and ranking_by_group.csv | Compare methods and query lengths. Inspect results for each group before reporting summary means. |
-| campaign_audit.csv | Show the eligible number of campaigns and reasons for exclusion. Report the raw denominator beside every percentage. |
-| cluster_scores.csv, cluster_assignments.csv and clusters.png | Report the selected cut, silhouette scores and group memberships. |
+   On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` in place of the `source` command.
 
-## Where we're at
+2. Download and prepare the seven snapshots, then run the unit tests.
 
-I finished cleaning and checking all seven ATT&CK releases. The group and technique tables, matrices, and counts are ready to use. The v20.0 counts match what we put in the proposal.
+   ```sh
+   python download_data.py
+   python prepare_data.py
+   python prepare_data.py --collapse --output outputs/prepared_parent
+   python -m unittest -v
+   ```
 
-For the rest, I’d split it like this. Aman takes the release comparison and clustering, Saket checks how well we can rank groups from a few techniques, and Satwika writes `plot_results.py`. It’ll read `release_audit.csv` and `ranking_summary.csv` and make two charts for the report and slides. One shows how the data grew across releases. The other shows how ranking accuracy changes as we give it more techniques. We’ll put the report and slides together as a group. We can confirm the split at our next meeting.
+3. Generate the ranking and campaign outputs, then run the ranking statistics and chart.
 
-## Arturo's part
+   ```sh
+   python analysis.py --skip-clustering
+   python explore_campaigns.py
+   python ranking_stats.py
+   python plot_ranking.py
+   ```
 
-I built the data pipeline for this project. It takes seven MITRE Enterprise ATT&CK releases and turns them into the tables the team uses for clustering, ranking, and plotting.
+   Run `python analysis.py` for the full script workflow with clustering. The supplementary scripts `qc_tables.py`, `check_removal.py`, and `plot_tactics.py` cover table quality, the ranking removal check, and the tactics chart. See [the data handoff](DATA_HANDOFF.md) for the processed CSV schemas and counts.
 
-* [`download_data.py`](download_data.py) downloads the seven STIX JSON files and checks each one against its recorded SHA256 checksum.
-* [`prepare_data.py`](prepare_data.py) pulls out the groups, techniques, and `uses` relationships. It joins each relationship to its group and technique by STIX ID, drops links that are revoked or deprecated or whose endpoints are unavailable, and saves one row per unique link.
-* The script builds one matrix per release. Each row is a group, each feature column is a technique, and a `1` means ATT&CK documents that group using that technique. A `0` means there’s no link in that release. The `--collapse` run rolls subtechniques up to their parent so we can see whether that choice affects the analysis.
-* I checked that the matrix entries match the link tables in both runs for all seven releases. The v20.0 audit shows 178 active groups, 174 with documented technique links, and 4,815 unique links. The tests cover duplicate IDs and links, inactive records, and how subtechniques are grouped.
+4. Start Jupyter with `python -m jupyter lab`. Select the environment created above and run each notebook from the first cell through the last. Keep `Part_A_Deliverables.zip` at the repository root for the crosswalk setup, which extracts the processed tables into `part_a` when needed.
 
-The commands are under [Run the analysis](#run-the-analysis). The [data handoff](DATA_HANDOFF.md) has the full counts and explains what’s in each CSV.
+   1. [02_crosswalk_and_growth.ipynb](notebooks/02_crosswalk_and_growth.ipynb)
+   2. [03_clustering.ipynb](notebooks/03_clustering.ipynb)
+   3. [04_accuracy_over_time.ipynb](notebooks/04_accuracy_over_time.ipynb), after generating the ranking outputs and statistics in step 3.
 
-## Sources
+## Repository structure
 
-1. MITRE. Enterprise ATT&CK STIX data and [release index](https://github.com/mitre-attack/attack-stix-data/blob/master/index.md).
+| Path | Contents |
+| --- | --- |
+| Repository root | Download, preparation, analysis, quality checks, plotting scripts, and unit tests |
+| `notebooks` | Release crosswalk, clustering, and ranking accuracy over time |
+| `figures` and `results` | Selected charts and result tables |
+| `Part_A_Deliverables.zip` | Processed tables, binary matrices, and audit outputs |
+| `data/raw` and `outputs` | Local raw downloads and generated outputs |
+
+## Raw data and references
+
+Raw STIX JSON files are excluded from the repository. Run `python download_data.py` from the repository root to fetch versions 8.2, 10.1, 12.1, 14.1, 16.1, 18.1, and 20.0 into `data/raw`. The downloader checks each snapshot against a recorded SHA-256 checksum.
+
+1. MITRE. [Enterprise ATT&CK STIX data and release index](https://github.com/mitre-attack/attack-stix-data/blob/master/index.md).
 2. Strom et al. (2020). [MITRE ATT&CK: Design and Philosophy](https://attack.mitre.org/docs/ATTACK_Design_and_Philosophy_March_2020.pdf).
