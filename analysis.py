@@ -42,18 +42,23 @@ def score_query(query, true_group, reference):
     profiles, weights, totals, sizes = reference
     query_weights = [(t, weights.get(t, 1)) for t in sorted(query)]
     query_total = sum(weight for _, weight in query_weights)
-    ranked, unweighted = {}, {}
+    # Largest-group baseline: rank groups by how many query techniques they use,
+    # breaking ties by profile size (bigger first). Ranking by size alone ignores
+    # the query, so its average equals random when every group is queried equally.
+    biggest = max(sizes.values()) + 1
+    ranked, unweighted, largest = {}, {}, {}
     for gid, profile in profiles.items():
         shared = [weight for t, weight in query_weights if t in profile]
         shared_weight = sum(shared)
         ranked[gid] = shared_weight / (query_total + totals[gid] - shared_weight)
         unweighted[gid] = len(shared) / (len(query) + sizes[gid] - len(shared))
+        largest[gid] = len(shared) * biggest + sizes[gid]
     row = {}
     for k in (1, 5):
         row.update({
             f"weighted_top{k}": top_k(ranked, true_group, k),
             f"unweighted_top{k}": top_k(unweighted, true_group, k),
-            f"largest_top{k}": top_k(sizes, true_group, k),
+            f"largest_top{k}": top_k(largest, true_group, k),
             f"random_top{k}": min(k, len(profiles)) / len(profiles),
         })
     return row
