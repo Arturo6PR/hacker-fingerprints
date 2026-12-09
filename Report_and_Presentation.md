@@ -6,7 +6,7 @@ Keep the main text to five pages. Put detailed score grids, the campaign audit a
 
 | Section | Draft content |
 |---|---|
-| Title and authors | Fingerprinting Cyber Threat Groups Across MITRE ATT&CK Releases. Aman Suraj Chougule, Arturo Rivera, Saket Ram Santhanam, and Satwika Kunapaneni. |
+| Title and authors | Hacker Fingerprints: Identifying Cyber Threat Groups Across MITRE ATT&CK Releases. Aman Suraj Chougule, Arturo Rivera, Saket Ram Santhanam, and Satwika Kunapaneni. |
 | GitHub | Add the team repository link and copy the finished abstract into README.md. |
 | Abstract | Introduce the question, summarize the datasets and methods in plain language, then give the main numeric result, the campaign sample size, and one limitation. |
 | Introduction | Define the domain problem as finding which documented groups merit investigation when only a few techniques are observed. Define the analytic problem as clustering binary profiles and ranking candidate groups from a partial set of techniques. |
@@ -25,12 +25,14 @@ Keep the main text to five pages. Put detailed score grids, the campaign audit a
 
 ## Presentation
 
-Submit the slides as a PDF before class. Everyone speaks.
+**Deck title** — Hacker Fingerprints: Identifying Hacker Groups Across ATT&CK Releases
 
-| Slide | Speaker | Show |
+Submit the final slides as a PDF before class. The title and thank-you slides bookend the five content slides below.
+
+| Content slide | Speaker | Focus |
 |---|---|---|
-| 1. Can a few techniques distinguish threat groups? | Satwika | The research question and why it matters to security analysts. |
-| 2. Building group profiles across seven releases | Arturo | A simple illustration of STIX groups and technique links becoming rows in a binary matrix. Explain duplicate checks and subtechniques. |
-| 3. How the profiles changed | Aman | Release audit chart and the strongest clustering result with its silhouette score. |
-| 4. How many techniques does ranking need? | Saket | Top one and top five results against baselines. State the fixed cohort size and explain the campaign check. |
-| 5. What the results support | Satwika | The clearest finding, its practical interpretation and the main limitation. |
+| 1. Intro | Aman | Opening example and the three research questions. |
+| 2. Data and profiles | Arturo | Seven ATT&CK releases, group and technique profiles, and the release audit. |
+| 3. Clustering | Satwika | Whether groups form families based on shared techniques. |
+| 4. Ranking | Saket | Whether a few techniques can identify a group, including the campaign check. |
+| 5. Changes over time | Aman | Ranking accuracy across releases and the key takeaways. |
